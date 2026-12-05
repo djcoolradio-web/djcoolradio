@@ -46,7 +46,7 @@ export default function DjCoolRadioPage(){
         <h2>Music</h2>
         <div className={styles.releaseGrid}>
           <a className={styles.musicCard} href={ALBUM_URL} target="_blank" rel="noopener noreferrer">
-            <img src="/djcoolradio/album-art-official-card.jpg" alt="My Heart Was Full — official album artwork"/>
+            <img src="/djcoolradio/album-art-approved-20261205.jpg" alt="My Heart Was Full — official album artwork"/>
             <strong>My Heart Was Full</strong><span>Album · Listen now ↗</span>
           </a>
           <a className={styles.musicCard} href="https://ditto.fm/love-in-circles-dj-sukhi-singh" target="_blank" rel="noopener noreferrer">
