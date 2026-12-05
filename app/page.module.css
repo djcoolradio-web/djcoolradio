@@ -26,4 +26,31 @@
 .lightboxImage{width:min(1100px,90vw);aspect-ratio:3/2;background-size:800% 400%!important;background-repeat:no-repeat;border-radius:14px}
 .close{position:fixed;right:24px;top:16px;color:#fff;background:transparent;border:0;font-size:48px;cursor:pointer}
 @media(max-width:1050px){.heroRow{grid-template-columns:1fr 1fr}.videoWrap{grid-column:1/-1;grid-row:1}.album{grid-column:1}.mix{grid-column:2}.galleryRail{grid-template-columns:repeat(4,minmax(0,1fr))}.galleryRail .thumb:nth-child(n+5){display:none}}
-@media(max-width:700px){.shell{padding:0 14px 30px}.brand{width:100%;max-width:100%;margin:0 auto 8px}.heroRow{display:flex;flex-direction:column;gap:16px;margin-top:0}.videoWrap{order:1;width:100%}.album{order:2;width:100%}.mix{order:3;width:100%}.videoWrap video,.videoWrap>img,.buttonBase{width:100%;height:auto}.gallery{padding:46px 14px 18px;margin-top:20px}.galleryRail{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}.galleryRail .thumb{display:block!important;flex:0 0 78%;scroll-snap-align:center}.prev,.next{display:none}.contactRow{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:18px}.contactRow img{width:100%;height:auto}.bio{margin-top:18px;padding:18px;min-height:0}.bio p{font-size:16px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}}
+@media(max-width:700px){
+  .shell{padding:0 14px 30px}
+  .brand{width:100%;max-width:100%;margin:0 auto 8px}
+  .heroRow{display:flex;flex-direction:column;gap:16px;margin-top:0}
+  .videoWrap{order:1;width:100%}
+  .album{order:2;width:100%}
+  .mix{order:3;width:100%}
+  .videoWrap video,.videoWrap>img,.buttonBase{width:100%;height:auto}
+  .gallery{padding:46px 14px 18px;margin-top:20px}
+  .galleryRail{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .galleryRail .thumb{display:block!important;flex:0 0 78%;scroll-snap-align:center}
+  .prev,.next{display:none}
+  .contactRow{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  .contactRow img{width:100%;height:auto}
+  .bio{margin-top:18px;padding:18px;min-height:0}
+  .bio p{font-size:16px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+}
+/* Music-only release and mix cards; existing typography and gold/black style. */
+.musicSection{margin-top:22px;padding:18px 24px 24px;background:rgba(0,0,0,.92);border:2px solid #f6c848;border-radius:18px}
+.musicSection h2{margin:0 0 18px;text-align:center;font-size:30px;color:#fff}
+.releaseGrid,.featuredGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.musicCard{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;color:#fff;text-decoration:none;border:2px solid #f6c848;border-radius:12px;background:#080808;padding:12px;gap:8px}
+.musicCard img{display:block;max-width:100%;width:100%;height:clamp(130px,24vw,310px);object-fit:contain}
+.featuredGrid .musicCard img{height:clamp(200px,38vw,510px)}
+.musicCard strong{font-size:clamp(16px,1.7vw,23px);line-height:1.2}
+.musicCard span{font-weight:bold;font-size:14px;color:#f6c848;margin-top:auto}
+.musicCard:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){.musicSection{padding:14px;margin-top:18px}.musicSection h2{font-size:24px}.releaseGrid,.featuredGrid{grid-template-columns:1fr;gap:14px}.musicCard img,.featuredGrid .musicCard img{height:auto;max-height:520px;max-width:100%;object-fit:contain}}
