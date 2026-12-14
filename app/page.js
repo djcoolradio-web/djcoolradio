@@ -7,7 +7,9 @@ const ALBUM_URL='https://ditto.fm/my-heart-was-full';
 const FACEBOOK_URL='https://facebook.com/djcoolradio';
 const GALLERY='/djcoolradio/gallery31.webp';
 const GALLERY_FULL='/djcoolradio/gallery31-popup-480.jpg';
-const PHOTO_INDEXES=[0,1,2,5,6,8,9,10,12,13,15,16,17,18,19,21,24,26,27,28,29,30];
+const PROFILE='/djcoolradio/dj-sukhi-singh-official-profile.jpg';
+const PROFILE_ALT='Dj Sukhi Singh performing live in his Welcome to Mill Woods shirt';
+const PHOTO_INDEXES=[-1,0,1,2,5,6,8,9,10,12,13,15,16,17,18,19,21,24,26,27,28,29,30];
 const VISIBLE=7;
 
 function spriteStyle(index, source=GALLERY){
@@ -40,7 +42,7 @@ export default function DjCoolRadioPage(){
   return <main className={styles.page}>
     <div className={styles.background} aria-hidden="true"/>
     <div className={styles.shell}>
-      <img className={styles.brand} src="/djcoolradio/brand-header.svg" alt="Sukhi Singh — Book, Listen, Follow"/>
+      <img className={styles.brand} src="/djcoolradio/brand-header.svg" alt="Dj Sukhi Singh — Book, Listen, Follow"/>
 
       <section className={styles.musicSection} aria-label="Music releases">
         <h2>Music</h2>
@@ -87,10 +89,10 @@ export default function DjCoolRadioPage(){
               key={index}
               type="button"
               className={styles.thumb}
-              style={spriteStyle(index)}
+              style={index===-1?undefined:spriteStyle(index)}
               onClick={()=>setModal(index)}
-              aria-label="Open gallery photo"
-            />
+              aria-label={index===-1?PROFILE_ALT:`Open Dj Sukhi Singh gallery photograph ${index+1}`}
+            >{index===-1&&<img src={PROFILE} alt={PROFILE_ALT}/>}</button>
           ))}
         </div>
         <button className={styles.next} type="button" onClick={()=>setStart(s=>(s+1)%PHOTO_INDEXES.length)} aria-label="Next gallery photos">›</button>
@@ -113,7 +115,7 @@ export default function DjCoolRadioPage(){
 
     {modal!==null&&(
       <div className={styles.lightbox} role="dialog" aria-modal="true" onClick={()=>setModal(null)}>
-        <div className={styles.lightboxImage} style={spriteStyle(modal,GALLERY_FULL)} onClick={e=>e.stopPropagation()}/>
+        {modal===-1?<img className={styles.profileLightbox} src={PROFILE} alt={PROFILE_ALT} onClick={e=>e.stopPropagation()}/>:<div className={styles.lightboxImage} style={spriteStyle(modal,GALLERY_FULL)} onClick={e=>e.stopPropagation()}/>}
         <button className={styles.close} type="button" onClick={()=>setModal(null)} aria-label="Close">×</button>
       </div>
     )}

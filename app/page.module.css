@@ -54,3 +54,5 @@
 .musicCard span{font-weight:bold;font-size:14px;color:#f6c848;margin-top:auto}
 .musicCard:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:700px){.musicSection{padding:14px;margin-top:18px}.musicSection h2{font-size:24px}.releaseGrid,.featuredGrid{grid-template-columns:1fr;gap:14px}.musicCard img,.featuredGrid .musicCard img{height:auto;max-height:520px;max-width:100%;object-fit:contain}}
+
+.thumb{overflow:hidden}.thumb>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}.profileLightbox{display:block;max-width:90vw;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:14px}
