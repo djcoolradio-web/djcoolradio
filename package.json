@@ -1,1 +1,16 @@
-{"name":"djcoolradio","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"next":"16.3.3","react":"19.1.1","react-dom":"19.1.1"}}
+{
+  "name": "djcoolradio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/extract-gallery.mjs && next build",
+    "start": "next start",
+    "predev": "node scripts/extract-gallery.mjs"
+  },
+  "dependencies": {
+    "next": "16.3.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "sharp": "0.34.5"
+  }
+}

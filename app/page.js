@@ -2,25 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import styles from './page.module.css';
+import { gallery, profile, photoUrl, thumbUrl } from './gallery-data.mjs';
 
 const ALBUM_URL='https://ditto.fm/my-heart-was-full';
 const FACEBOOK_URL='https://facebook.com/djcoolradio';
-const GALLERY='/djcoolradio/gallery31.webp';
-const GALLERY_FULL='/djcoolradio/gallery31-popup-480.jpg';
-const PROFILE='/djcoolradio/dj-sukhi-singh-official-profile.jpg';
-const PROFILE_ALT='Dj Sukhi Singh performing live in his Welcome to Mill Woods shirt';
-const PHOTO_INDEXES=[-1,0,1,2,5,6,8,9,10,12,13,15,16,17,18,19,21,24,26,27,28,29,30];
+const PHOTOS=[profile,...gallery];
 const VISIBLE=7;
-
-function spriteStyle(index, source=GALLERY){
-  const col=index%8, row=Math.floor(index/8);
-  return {
-    backgroundImage:`url("${source}")`,
-    backgroundSize:'800% 400%',
-    backgroundPosition:`${col*(100/7)}% ${row*(100/3)}%`,
-    backgroundRepeat:'no-repeat'
-  };
-}
 
 export default function DjCoolRadioPage(){
   const [bio,setBio]=useState('');
@@ -35,7 +22,7 @@ export default function DjCoolRadioPage(){
   },[]);
 
   const visible=useMemo(
-    ()=>Array.from({length:VISIBLE},(_,i)=>PHOTO_INDEXES[(start+i)%PHOTO_INDEXES.length]),
+    ()=>Array.from({length:PHOTOS.length},(_,i)=>PHOTOS[(start+i)%PHOTOS.length]),
     [start]
   );
 
@@ -82,20 +69,16 @@ export default function DjCoolRadioPage(){
 
       <section className={styles.gallery}>
         <h2>Gallery</h2>
-        <button className={styles.prev} type="button" onClick={()=>setStart(s=>(s-1+PHOTO_INDEXES.length)%PHOTO_INDEXES.length)} aria-label="Previous gallery photos">‹</button>
+        <button className={styles.prev} type="button" onClick={()=>setStart(s=>(s-1+PHOTOS.length)%PHOTOS.length)} aria-label="Previous gallery photos">‹</button>
         <div className={styles.galleryRail}>
-          {visible.map(index=>(
-            <button
-              key={index}
-              type="button"
-              className={styles.thumb}
-              style={index===-1?undefined:spriteStyle(index)}
-              onClick={()=>setModal(index)}
-              aria-label={index===-1?PROFILE_ALT:`Open Dj Sukhi Singh gallery photograph ${index+1}`}
-            >{index===-1&&<img src={PROFILE} alt={PROFILE_ALT}/>}</button>
+          {visible.map((photo,i)=>(
+            <button key={photo.index} type="button" className={styles.thumb}
+              data-overflow={i>=VISIBLE?'true':undefined} onClick={()=>setModal(photo)} aria-label={'Open '+photo.alt}>
+              <picture><source srcSet={thumbUrl(photo)}/><img src={photoUrl(photo)} alt={photo.alt} loading={i<VISIBLE?'eager':'lazy'} className={photo.index===-1?undefined:styles.galleryTile}/></picture>
+            </button>
           ))}
         </div>
-        <button className={styles.next} type="button" onClick={()=>setStart(s=>(s+1)%PHOTO_INDEXES.length)} aria-label="Next gallery photos">›</button>
+        <button className={styles.next} type="button" onClick={()=>setStart(s=>(s+1)%PHOTOS.length)} aria-label="Next gallery photos">›</button>
       </section>
 
       <section className={styles.contactRow}>
@@ -115,7 +98,7 @@ export default function DjCoolRadioPage(){
 
     {modal!==null&&(
       <div className={styles.lightbox} role="dialog" aria-modal="true" onClick={()=>setModal(null)}>
-        {modal===-1?<img className={styles.profileLightbox} src={PROFILE} alt={PROFILE_ALT} onClick={e=>e.stopPropagation()}/>:<div className={styles.lightboxImage} style={spriteStyle(modal,GALLERY_FULL)} onClick={e=>e.stopPropagation()}/>}
+        <img className={modal.index===-1?styles.profileLightbox:styles.galleryLightbox} src={photoUrl(modal)} alt={modal.alt} onClick={e=>e.stopPropagation()}/>
         <button className={styles.close} type="button" onClick={()=>setModal(null)} aria-label="Close">×</button>
       </div>
     )}

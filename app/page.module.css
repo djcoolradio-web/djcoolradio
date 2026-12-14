@@ -56,3 +56,5 @@
 @media(max-width:700px){.musicSection{padding:14px;margin-top:18px}.musicSection h2{font-size:24px}.releaseGrid,.featuredGrid{grid-template-columns:1fr;gap:14px}.musicCard img,.featuredGrid .musicCard img{height:auto;max-height:520px;max-width:100%;object-fit:contain}}
 
 .thumb{overflow:hidden}.thumb>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}.profileLightbox{display:block;max-width:90vw;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:14px}
+
+.thumb picture{display:block;width:100%;height:100%}.thumb picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}.thumb picture .galleryTile{object-fit:fill}.galleryLightbox{display:block;width:min(1100px,90vw);aspect-ratio:3/2;object-fit:fill;border-radius:14px}.galleryRail .thumb[data-overflow="true"]{display:none}@media(max-width:700px){.galleryRail .thumb[data-overflow="true"]{display:block!important}}
