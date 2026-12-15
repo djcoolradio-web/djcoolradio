@@ -5,7 +5,7 @@ import styles from './page.module.css';
 import { gallery, profile, photoUrl, thumbUrl } from './gallery-data.mjs';
 
 const ALBUM_URL='https://ditto.fm/my-heart-was-full';
-const FACEBOOK_URL='https://facebook.com/djcoolradio';
+const FACEBOOK_URL='https://www.facebook.com/djcoolradio';
 const PHOTOS=[profile,...gallery];
 const VISIBLE=7;
 
